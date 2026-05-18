@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pytest-llm"
+version = "0.1.0"
+description = "Regression testing for LLM-powered functions"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = [
+    "pytest>=7.0",
+    "anthropic>=0.20.0",
+    "openai>=1.0.0",
+    "pydantic>=2.0",
+    "click>=8.0",
+    "rich>=13.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-asyncio", "ruff", "mypy"]
+
+[project.entry-points."pytest11"]
+llm = "pytest_llm.plugin"
+
+[project.scripts]
+pytest-llm = "pytest_llm.report:cli"
+
+[tool.pytest.ini_options]
+markers = [
+    "llm: mark a test as an LLM regression test"
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
